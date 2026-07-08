@@ -1,0 +1,139 @@
+# Scoring rubric for Lead Action Packs.
+# Edit weights, thresholds and keyword lists freely — leadpack.py reads this
+# file on every run, no code changes needed.
+
+weights:
+  investment: 30      # Investment Readiness
+  seriousness: 20     # Seriousness Score (/10, scaled)
+  goal: 15            # Goal specificity
+  timeline: 15        # Timeline / blockers
+  training_days: 10   # Training days committed
+  coachability: 10    # Coachability signals
+
+bands:                # minimum score for each band; below 'future' = low priority
+  hot: 80
+  warm: 60
+  future: 40
+band_labels:
+  hot: "Hot 🔥"
+  warm: "Warm"
+  future: "Future"
+  low: "Low priority"
+
+investment:
+  # Checked in this order: low, mid, full — so "not ready to invest" hits low
+  # before "ready to invest" can match.
+  low:
+    - "not ready to invest"
+    - "need to save"
+    - "can't afford"
+    - "cant afford"
+    - "no money"
+    - "too expensive"
+    - "broke"
+  mid:
+    - "need to think"
+    - "depends on price"
+    - "depends on the price"
+    - "need to check"
+    - "have to ask"
+    - "maybe"
+    - "possibly"
+    - "if it's worth it"
+  full:
+    - "ready to invest"
+    - "money is not an issue"
+    - "money isn't an issue"
+    - "money is no issue"
+    - "whatever it takes"
+    - "invest in myself"
+  fractions: {full: 1.0, mid: 0.5, low: 0.15, unknown: 0.5, missing: 0.3}
+
+seriousness:
+  missing_fraction: 0.4
+
+goal:
+  named_keywords:     # named physique goals => full marks
+    - "v-taper"
+    - "v taper"
+    - "vtaper"
+    - "six pack"
+    - "six-pack"
+    - "sixpack"
+    - "abs"
+    - "shredded"
+    - "aesthetic"
+    - "hourglass"
+    - "greek god"
+    - "superhero"
+    - "boulder shoulders"
+    - "wider back"
+    - "wider shoulders"
+    - "recomp"
+  specific_terms:     # concrete but not a named physique goal
+    - "muscle"
+    - "fat"
+    - "kg"
+    - "lbs"
+    - "stone"
+    - "bulk"
+    - "cut"
+    - "strength"
+    - "weight"
+  fractions: {named: 1.0, specific: 0.6, vague: 0.3, missing: 0.2}
+
+timeline:
+  none_answers: ["none", "no", "nothing", "nope", "n/a", "na", "no blockers", "nothing selected", "can start now"]
+  # dated blockers get partial credit but never zero
+  fractions: {none: 1.0, dated: 0.55, vague: 0.35, missing: 0.5}
+
+training_days:
+  full_min_days: 3
+  fractions: {full: 1.0, partial: 0.5, missing: 0.4}
+
+coachability:
+  honesty_markers:
+    - "haven't tried"
+    - "havent tried"
+    - "haven t tried"
+    - "my fault"
+    - "own fault"
+    - "consisten"
+    - "disciplin"
+    - "gave up"
+    - "lazy"
+    - "excuses"
+    - "didn't stick"
+    - "didnt stick"
+    - "honest"
+  detail_min_chars: 20
+  completeness_min_fields: 12
+  fractions: {honesty: 0.4, detail: 0.3, completeness: 0.3}
+
+disqualifiers:
+  under_18_patterns:            # regexes, matched case-insensitively
+    - "\\bunder[ -]?18\\b"
+    - "\\b1[0-7]\\s*(years?[ -]old|y/?o)\\b"
+    - "\\bi'?m\\s+1[0-7]\\b"
+    - "\\bi\\s+am\\s+1[0-7]\\b"
+    - "\\baged?\\s+1[0-7]\\b"
+  medical_keywords:
+    - "eating disorder"
+    - "anorex"
+    - "bulimi"
+    - "heart condition"
+    - "heart problem"
+    - "chest pains"
+    - "pacemaker"
+    - "pregnan"
+    - "recent surgery"
+    - "doctor told me not"
+
+resurrection:
+  day_of_month_before: 15   # dated blocker "September" -> resurrect on 15 Aug
+  default_days: 30          # Future band with no date -> resurrect submitted + 30 days
+
+followups:                  # hours after submission; message templates live in config/templates/
+  - {label: "Follow-up 1", hours: 24,  template: "followup_24h.txt"}
+  - {label: "Follow-up 2", hours: 72,  template: "followup_72h.txt"}
+  - {label: "Follow-up 3", hours: 168, template: "followup_7d.txt"}

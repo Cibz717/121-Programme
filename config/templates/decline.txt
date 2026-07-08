@@ -1,0 +1,5 @@
+Hey {first_name}, really appreciate you taking the time to apply 🙏
+
+I'm going to be straight with you — I can't take you on for coaching right now: {reason}
+
+No hard feelings at all, and the door genuinely stays open. Keep moving in the meantime 💪

@@ -1,0 +1,23 @@
+# Package pricing and terms. Change prices here — every pack renders from
+# these values, no code edits needed.
+
+currency: "£"
+
+packages:
+  monthly:
+    name: "Monthly Coaching"
+    price: 450
+    unit: "/month"
+    months: 3
+    term: "3-month minimum"
+    pitch: "full 1-2-1 coaching — weekly check-ins, ongoing programme and nutrition adjustments"
+  kickstart:
+    name: "Kickstart"
+    price: 650
+    unit: ""
+    term: "6-week block, one payment"
+    pitch: "6 weeks, one payment — complete programme, nutrition setup and daily accountability"
+
+deposit:
+  amount: 100
+  note: "comes off the package price, locks the start-date slot and the programme build"
