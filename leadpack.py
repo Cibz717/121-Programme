@@ -858,9 +858,11 @@ def _existing_statuses(index_path: Path):
     return statuses
 
 
-def write_index(leads_dir: Path, state):
+def write_index(leads_dir: Path, state, status_overrides=None):
     index_path = leads_dir / "INDEX.md"
     statuses = _existing_statuses(index_path)
+    if status_overrides:
+        statuses.update(status_overrides)
     rows = [(f, meta) for f, meta in state["leads"].items() if (leads_dir / f).exists()]
     rows.sort(key=lambda x: (-x[1].get("score", 0), x[0]))
 

@@ -5,7 +5,22 @@ file that tells the setter exactly what to send, gives the closer a call
 brief, and gives Christian a training-approach preview. Zero manual analysis
 per lead.
 
-## For the setter — 3 steps
+## Easiest way — launch the app
+
+1. Double-click **`Start Leadpack.command`** (Mac) or **`Start Leadpack.bat`**
+   (Windows). A terminal window opens (keep it open) and your browser lands on
+   `http://127.0.0.1:8377`.
+2. Paste the application email into the box, hit **⚡ Generate pack** — the
+   pack opens rendered in the browser with a **Copy** button on the WhatsApp
+   opener.
+3. Manage the pipeline from the same page: every lead is listed by score with
+   a Status dropdown that saves straight into `leads/INDEX.md`. The
+   **📥 Process inbox/ folder** button runs everything new in `inbox/`.
+
+Everything runs on your machine only — nothing is uploaded anywhere. The app
+and the command line below share the same files, so you can mix them freely.
+
+## Command line — 3 steps
 
 1. **Save the email.** Open the application email, select all the text,
    and paste it into a new file inside the `inbox/` folder. Name it anything,
