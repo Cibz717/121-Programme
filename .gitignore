@@ -1,0 +1,9 @@
+# personal data — never commit real leads
+inbox/*
+!inbox/.gitkeep
+leads/*
+!leads/.gitkeep
+
+__pycache__/
+.pytest_cache/
+*.pyc
